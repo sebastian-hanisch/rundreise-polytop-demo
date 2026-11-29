@@ -11,7 +11,11 @@ import math
 
 import streamlit as st
 
+# ruff: noqa: E402  (die Hilfsimporte stehen absichtlich hinter dem ersten Aufruf von modul_frisch)
 import modul_frisch
+
+modul_frisch.aktualisieren(__file__)      # vor den Hilfsimporten: nach einem Update neu laden, bevor einzelne Namen importiert werden
+
 import rpt_constants as C
 import rpt_evaluation as E
 import rpt_huelle as H
@@ -28,7 +32,7 @@ import rpt_visualization as V
 import rpt_zweimatching as ZM
 from rpt_layout import dunkles_design, kopf_css
 
-modul_frisch.aktualisieren(__file__)
+modul_frisch.aktualisieren(__file__)      # zweiter Aufruf: Stand der eben erst geladenen Hilfsmodule merken
 
 st.set_page_config(page_title="Rundreise-Polytop – Sebastian Hanisch", layout="wide")
 

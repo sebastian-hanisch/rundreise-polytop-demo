@@ -262,7 +262,7 @@ Subtourfacetten; auf den 60 Karten wurden im Median 24 nachgeladen (alle je Rund
 
 ## Verifikation und Tests
 
-`python -m pytest tests/ -q` (242 Tests, mit `pytest-xdist` und `-n 4` rund eine Minute):
+`python -m pytest tests/ -q` (247 Tests, mit `pytest-xdist` und `-n 4` rund eine Minute):
 
 * **Mini-Instanzen je Einheit** (`test_algorithm.py`, Prisma mit Handwerten), Randfälle und Eigenschaften (`test_eigenschaften_rundreise_polytop.py`: keine
   nachgeladene Zeile schneidet eine Rundreise ab, Werte steigen monoton, exakter Endwert unabhängig von der Auswahlregel, Kosten mal Faktor, Umnummerieren,
