@@ -1,7 +1,6 @@
 # Rundreise-Polytop: Subtour, 2-Matching, Kämme – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-rundreise-polytop-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-rundreise-polytop-demo.streamlit.app/)**
 
 Teil der „Konzepte“-Reihe „Fehlende Ungleichungen: Polyedrische Kombinatorik erklärt“ für die Website „Sebastian Hanisch – Operations Research und Machine
 Learning“. In der Demo [Matching-Polytop](https://github.com/sebastian-hanisch/matching-polytop-demo) hat jeder Knoten höchstens einen Partner, und **eine**
