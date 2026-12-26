@@ -56,7 +56,8 @@ Die Formeln stehen im Expander „📐 Mathematische Formulierung“ der App.
 | Kammsuche | alle Griffe und alle disjunkten Zahnfamilien, die verletzt sein können | vollständig, bis 12 Orte |
 
 **Gemeinsames Trennverfahren (`rpt_trennung.py`)** ist eine Kopie aus der Matching-Polytop-Demo. Dass die Baumschnitte über alle Knoten den kleinsten
-ungeraden Schnitt enthalten, ist eine **eigene Herleitung** (im Modulkopf), nicht extern geprüft, in den Tests gegen das Aufzählen geprüft.
+ungeraden Schnitt enthalten, ist Satz 3.1 bei Letchford und Theis (nach Padberg und Rao); das Argument steht im Modulkopf und ist in den Tests gegen
+das Aufzählen geprüft.
 
 **Zahnzerlegung (eigene Herleitung, nicht extern geprüft).** Padberg–Rao liefert auch Zahnmengen mit zwei Kanten an einem Ort. Bringt man diesen Ort v auf
 die andere Seite des Griffs und streicht beide Kanten, ist mit x(δ(v)) = 2 der neue Wert gleich dem alten minus 2·S (S = Summe der übrigen Kanten an v, die
@@ -68,9 +69,9 @@ dieser Schranke wird alles durchsucht (p = 3 oder 5 bei höchstens 12 Orten).
 
 **Reiter „Und mit Hilfsvariablen?“** Permutaeder (Anordnungen von 1 bis n, 2ⁿ − 2 Facetten) aus einem Komparatornetz (Idee nach Goemans): je Komparator
 lo + hi = a + b, lo ≤ a, lo ≤ b; die Ausgänge 1, …, n werden eingesetzt. Zwei Netze: Batchers Merge-Exchange (Sortiereigenschaft für 2 bis 16 Drähte mit dem
-0-1-Prinzip geprüft) und das Netz des Sortierens durch Einfügen. **Eigene Herleitung, nicht extern geprüft:** Für jedes Netz liegt die Projektion im
-Permutaeder, und eine Permutation liegt genau dann darin, wenn das Netz sie sortiert (Beweis im Mathe-Expander; in den Tests über alle Netze mit einem
-gestrichenen Komparator bei 4 Werten per LP gegen den Durchlauf geprüft).
+0-1-Prinzip geprüft) und das Netz des Sortierens durch Einfügen. Für jedes Netz liegt die Projektion im Permutaeder (das Argument mit der Majorisierung
+führt Goemans im Beweis zu Theorem 3). **Eigene Herleitung, nicht extern geprüft:** Eine Permutation liegt genau dann darin, wenn das Netz sie sortiert
+(Beweis im Mathe-Expander; in den Tests über alle Netze mit einem gestrichenen Komparator bei 4 Werten per LP gegen den Durchlauf geprüft).
 
 **Grenzen der App:** n von 5 bis 50; Prisma mit 1 bis 4 Kanten je Weg; Kämme bis 12 Orte (darüber ist der Knopf gesperrt); ganze Hülle live bei 5 und 6 Orten,
 bei 7 vorgerechnet; Hilfsgraph bis 12 Orte gezeichnet; das MILP und das eigene Branch-and-Bound bekommen je 1 Sekunde, bei fehlendem Beleg gibt es einen Knopf
@@ -190,8 +191,8 @@ immer.** Die Suche selbst ist an gebrochenen Lösungen mit 7 Orten gegen das Auf
 | 4 (15) | 15 | 16,5 | nicht gerechnet | 18 | 1,20 |
 
 (Alle Kantenlängen 1.) Für k = 1 bis 4 nachgerechnet: Optimum 4k + 2 bei Subtour-LP 3k + 3. Setzt sich das fort, geht der Quotient gegen 4/3; **für alle k ist
-das hier nicht bewiesen.** Dass der Quotient aus Optimum und Subtour-LP bei metrischen Kosten nie über 4/3 liegt, gilt als offene Vermutung; bewiesen ist eine obere Schranke
-etwas unter 3/2 (Karlin, Klein und Oveis Gharan, nur Abstract gelesen). Mit 6 Orten und Dreieckskosten c, Verbinder 1: c = 2 ergibt 9 gegen 10, c = 3 12 gegen
+das hier nicht bewiesen.** Dass der Quotient aus Optimum und Subtour-LP bei metrischen Kosten nie über 4/3 liegt, gilt als offene Vermutung; bewiesen ist als obere Schranke
+3/2 − ε für ein festes ε > 10⁻³⁶ (Karlin, Klein und Oveis Gharan, Satz 1.1). Mit 6 Orten und Dreieckskosten c, Verbinder 1: c = 2 ergibt 9 gegen 10, c = 3 12 gegen
 13, c = 5 18 gegen 19 (2-Matching schließt jeweils); Dreieck 1, Verbinder 4: Grad-LP 6, Subtour-LP 12 = Optimum.
 
 ### Warum nicht alle Ungleichungen?
@@ -222,10 +223,10 @@ Subtourfacetten; auf den 60 Karten wurden im Median 24 nachgeladen (alle je Rund
   bestimmte (auf zufälligen Zielen geprüft bis 10 Werte).
 * **Ein gestrichener Komparator** (Batcher, n = 4): in der Projektion liegen noch 14, 14, 12, 12 bzw. 16 von 24 Permutationen (Komparator 1 bis 5), genau die,
   die das Netz noch sortiert. Welche und wie viele verloren gehen, hängt am Netz (beim Einfüge-Netz mit 4 Werten sind es je nach Komparator zwischen 6 und 20).
-* **Nur zitiert** (nur die Abstracts gelesen): Rothvoß: jede erweiterte Formulierung des perfekten Matching-Polytops des vollständigen Graphen K_n braucht
+* **Nur zitiert** (hier nicht nachgeprüft): Rothvoß: jede erweiterte Formulierung des perfekten Matching-Polytops des vollständigen Graphen K_n braucht
   2^Ω(n) Ungleichungen, obwohl gewichtetes perfektes Matching polynomiell lösbar ist; Fiorini, Massar, Pokutta, Tiwary und de Wolf: kein LP polynomieller Größe
   projiziert auf das Rundreise-Polytop, auch ohne Symmetrie. An kleinen Instanzen ist das nicht messbar; kein Messwert der Demo belegt es.
-* **Spannbäume** (Martins Formulierung, hier nach einer Übersicht): Für K_n ab 4 Knoten hat das Spannbaumpolytop m + 2ⁿ − n − 2 Facetten (m Verbindungen), die Formulierung
+* **Spannbäume** (Martins Formulierung, hier nach der Übersicht von Kaibel; gezählt ist die hier nachgebaute Fassung mit Richtungswerten je Wurzel, Kaibel schreibt sie mit Variablen je Knotentripel): Für K_n ab 4 Knoten hat das Spannbaumpolytop m + 2ⁿ − n − 2 Facetten (m Verbindungen), die Formulierung
   n(n − 1)² Ungleichungen. Weniger Ungleichungen als Facetten hat sie erst ab n = 10 (810 statt 1.057, bei 855 statt 45 Variablen und 541 Gleichungen); bei n = 4
   sind es 36 statt 16. Dasselbe Polytop ohne Hilfsvariablen, mit Rangungleichungen und Trennen, zeigt die [Matroid-Polytop-Demo](https://github.com/sebastian-hanisch/matroid-polytop-demo).
 
@@ -240,8 +241,8 @@ Subtourfacetten; auf den 60 Karten wurden im Median 24 nachgeladen (alle je Rund
 * Die kürzeste Rundreise ist in der App nicht immer zweit belegt: Bei großen Instanzen kann dort „nur laut HiGHS-MILP“ stehen; Lücke und Verdikte hängen dann
   an diesem Wert. CP-SAT läuft nicht in der App, sondern nur beim Vorrechnen und in den Tests. Knoten, die der LP-Löser im eigenen Branch-and-Bound als
   unzulässig meldet, werden ihm geglaubt.
-* Facettenzahlen ab 8 Orten sind veröffentlichte Werte, nicht nachgerechnet. Die Sätze sind nach Skripten, Aufsätzen, Datenseiten und teils nur nach Abstracts
-  oder Sekundärzitaten angegeben; viele Originale sind nicht gelesen.
+* Facettenzahlen ab 8 Orten sind veröffentlichte Werte, nicht nachgerechnet. Die Sätze sind nach den unter „Literatur“ genannten Aufsätzen und der
+  Datenseite angegeben; mehrere ältere Originale sind nicht selbst gelesen.
 * Die Sätze zu den Hilfsvariablen (Rothvoß, Fiorini u. a.) werden nur zitiert.
 * Die hier gemessenen LP-Lücken sagen nichts darüber, wie gut eine Tourenheuristik auf diesen Instanzen abschneidet.
 
@@ -309,11 +310,12 @@ Subtourfacetten; auf den 60 Karten wurden im Median 24 nachgeladen (alle je Rund
   Trennverfahren) und Gradschranke zeigt [Zusammenhang verstärken](https://github.com/sebastian-hanisch/zusammenhang-verstaerken-demo) (andere Netze, andere Regel, kein
   Zahlenvergleich).
 
-**Literatur** (Stufen: gelesen, nur Abstract oder nur Sekundärzitat): Subtourzeilen nach Dantzig, Fulkerson und Johnson und die Kammformen nach Chvátal sowie
-Grötschel und Padberg, hier nach A. Letchford, Math. Oper. Res. 25 (2000), dort auch SEP = Rundreise-Polytop bis 5 Orte; Padberg und Rao (1982), hier nach
-Letchford, Reinelt und Theis, SIAM J. Discrete Math. 22 (2008); Facettenzahlen nach SMAPO (Universität Heidelberg, Datenseite); Allgemeine Kamm-Trennung:
-Vorabdruck arXiv:2610.09065, nicht geprüft; Grötschel, Lovász und Schrijver nach einem Sekundärzitat; Permutaeder nach Rado (Übersicht); Goemans, Rothvoß,
-Fiorini u. a. (nur Abstracts); Martin (1991) nach einer Übersicht von Conforti, Cornuéjols und Zambelli.
+**Literatur.** A. N. Letchford, *Separating a superclass of comb inequalities in planar graphs*, Math. Oper. Res. 25 (2000), Einleitung gelesen: Subtourzeilen nach Dantzig, Fulkerson und Johnson, Kammformen nach Grötschel und Padberg (ein Sonderfall nach Chvátal), SEP = Rundreise-Polytop bis 5 Orte und der Stand der Kamm-Trennung im Jahr 2000.
+Padberg und Rao (1982) hier nach A. N. Letchford, G. Reinelt, D. O. Theis, SIAM J. Discrete Math. 22 (2008), gelesen in der Vorabfassung von Letchford und Theis, [arXiv:math/0607088](https://arxiv.org/abs/math/0607088) (Satz 3.1 dort). Schranke und 4/3-Vermutung: Karlin, Klein, Oveis Gharan, [arXiv:2105.10043](https://arxiv.org/abs/2105.10043) (Satz 1.1).
+Facettenzahlen: [SMAPO](https://comopt.ifi.uni-heidelberg.de/software/SMAPO/tsp/tsp.html), Datenseite der Universität Heidelberg. Allgemeine Kamm-Trennung: Finet, Drouin-Touchette, [arXiv:2610.09065](https://arxiv.org/abs/2610.09065) (Vorabdruck; Einleitung und Hauptsatz gelesen, Beweis nicht nachgeprüft).
+Grötschel, Lovász und Schrijver hier nach Theorem 1 bei Bulut und Ralphs, [arXiv:2104.09002](https://arxiv.org/abs/2104.09002). Rados Beschreibung des Permutaeders und Martins Formulierung (1991) hier nach V. Kaibel, *Extended Formulations in Combinatorial Optimization*, [arXiv:1104.1023](https://arxiv.org/abs/1104.1023). Sortiernetze: M. X. Goemans, *Smallest Compact Formulation for the Permutahedron* ([Autorenfassung](https://math.mit.edu/~goemans/PAPERS/permutahedron.pdf), Theorem 3 mit Beweis).
+Untere Schranken: Rothvoß, [arXiv:1311.2369](https://arxiv.org/abs/1311.2369) (Theorem 1); Fiorini, Massar, Pokutta, Tiwary, de Wolf, [arXiv:1111.0837](https://arxiv.org/abs/1111.0837) (Einleitung und Theorem 12).
+Die Originale von Dantzig u. a., Chvátal, Grötschel und Padberg, Padberg und Rao, Grötschel, Lovász und Schrijver, Rado und Martin sind nicht selbst gelesen.
 
 ## Lokal ausführen
 

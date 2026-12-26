@@ -481,12 +481,12 @@ with reiter_facetten:
                 f"({C.MODUS_NAMEN[subtour_modus]}), {E.anzahl_wort(a.stufen['zm'].zeilen, '2-Matching-Ungleichung', '2-Matching-Ungleichungen')} "
                 "in der nächsten.")
     st.markdown(
-        "**Trennen statt Aufschreiben.** Nach Grötschel, Lovász und Schrijver (hier nach einem Sekundärzitat) gilt für ein Polyeder, bei dem es "
+        "**Trennen statt Aufschreiben.** Nach Grötschel, Lovász und Schrijver (hier nach Theorem 1 bei Bulut und Ralphs, arXiv:2104.09002) gilt für ein Polyeder, bei dem es "
         "eine rationale Beschreibung mit höchstens φ Bits je Ungleichung gibt: Aus einem Orakel für das Trennen lässt sich das Optimieren in "
         "Orakel-Polynomialzeit gewinnen und umgekehrt (polynomiell in der Dimension, in φ und in der Länge der Eingabe; Werkzeug ist die "
         "Ellipsoidmethode, kein praktisches Verfahren). Für Subtour- und 2-Matching-Ungleichungen sind polynomielle exakte Trennungen bekannt. Die "
-        "Komplexität der Trennung allgemeiner Kämme galt lange als offen; ein **Vorabdruck vom Oktober 2026, nicht geprüft**, behauptet "
-        "NP-Schwere."
+        "Komplexität der Trennung allgemeiner Kämme war laut Letchford (2000) unbekannt; ein Vorabdruck von Finet und Drouin-Touchette (Oktober 2026) "
+        "behauptet NP-Schwere, **den Beweis hat diese Demo nicht nachgeprüft**."
     )
 
 with reiter_hilfe:
@@ -524,21 +524,21 @@ with reiter_hilfe:
             st.markdown("**Eingaben, die das Netz nicht mehr sortiert** (und die deshalb nicht in der Projektion liegen): "
                         + ", ".join("".join(str(v) for v in w) for w in nb.draussen[:40]) + (" …" if len(nb.draussen) > 40 else ""))
     st.markdown(
-        "**Warum es nie zu groß wird** (eigene Herleitung, nicht extern geprüft; Beweis im 📐-Abschnitt): Für jedes Netz liegt die Projektion im "
-        "Permutaeder, und eine Anordnung liegt genau dann darin, wenn das Netz sie sortiert. Ein Netz, das nicht sortiert, gibt also ein zu "
-        "kleines Polytop. Welche Anordnungen beim Streichen verloren gehen, hängt vom Netz ab."
+        "**Warum es nie zu groß wird** (Beweis im 📐-Abschnitt): Für jedes Netz liegt die Projektion im Permutaeder (Argument wie bei Goemans), "
+        "und eine Anordnung liegt genau dann darin, wenn das Netz sie sortiert (eigene Herleitung, nicht extern geprüft). Ein Netz, das nicht "
+        "sortiert, gibt also ein zu kleines Polytop. Welche Anordnungen beim Streichen verloren gehen, hängt vom Netz ab."
     )
     st.warning(
         "**Falle: „Viele Facetten heißt schwere Aufgabe.“** Das Permutaeder hat 2ⁿ − 2 Facetten, und Sortieren löst jede Zielfunktion. Ob "
-        "umgekehrt auch Hilfsvariablen nicht helfen, lässt sich an keiner kleinen Instanz messen; zwei Sätze werden hier nur zitiert (nur die "
-        "Abstracts gelesen): Rothvoß: jede erweiterte Formulierung des **perfekten Matching-Polytops** des vollständigen Graphen K_n braucht "
+        "umgekehrt auch Hilfsvariablen nicht helfen, lässt sich an keiner kleinen Instanz messen; zwei Sätze werden hier nur zitiert: "
+        "Rothvoß: jede erweiterte Formulierung des **perfekten Matching-Polytops** des vollständigen Graphen K_n braucht "
         "$2^{\\Omega(n)}$ Ungleichungen, obwohl gewichtetes perfektes Matching polynomiell lösbar ist (Edmonds). Fiorini, Massar, Pokutta, Tiwary "
         "und de Wolf: kein LP polynomieller Größe projiziert auf das **Rundreise-Polytop**, auch ohne Symmetrieannahme."
     )
     sp = [NZ.martin_groessen(n_) for n_ in (4, 10)]
     st.markdown(
-        f"**Spannbäume.** Das Spannbaumpolytop des vollständigen Graphen K_n hat ab 4 Knoten m + 2ⁿ − n − 2 Facetten (m Verbindungen). Martin (1991, hier nach "
-        f"einer Übersicht, das Original nicht gelesen) beschreibt es mit Hilfsvariablen je Wurzel. Klein ist das erst mit der Größe: bei n = 4 "
+        f"**Spannbäume.** Das Spannbaumpolytop des vollständigen Graphen K_n hat ab 4 Knoten m + 2ⁿ − n − 2 Facetten (m Verbindungen). Martin (1991, hier nach der "
+        f"Übersicht von Kaibel) beschreibt es mit Hilfsvariablen. Gezählt ist hier die Fassung mit Richtungswerten je Wurzel; klein ist sie erst mit der Größe: bei n = 4 "
         f"{sp[0]['ungleichungen']} Ungleichungen statt {NZ.spannbaum_facetten(4)} Facetten, erst ab n = 10 weniger "
         f"({sp[1]['ungleichungen']} statt {E.ganzzahl(NZ.spannbaum_facetten(10))}, dafür {sp[1]['variablen']} statt 45 Variablen und "
         f"{sp[1]['gleichungen']} Gleichungen). Dasselbe Polytop ohne Hilfsvariablen, mit Rangungleichungen und Trennen, zeigt die "
@@ -616,8 +616,8 @@ $$x(\delta(H) \setminus F) + \sum_{e \in F} (1 - x_e) \ge 1$$
 
 **Trennen (Padberg und Rao).** Jede Trägerkante $uv$ wird in $u - w$ (Kapazität $x_{uv}$) und $w - v$ (Kapazität $1 - x_{uv}$) geteilt. Markiert
 sind alle $w$ und die Orte mit ungerade vielen $(1-x)$-Hälften; ein ungerader Schnitt unter 1 gibt $H$ und $F$. Ein kleinster ungerader Schnitt
-liegt unter den Schnitten eines Gomory-Hu-Baums über alle Knoten (dass der Baum über alle Knoten genügt: eigene Herleitung, im Kopf von
-`rpt_trennung.py`).
+liegt unter den Schnitten eines Gomory-Hu-Baums über alle Knoten (dass der Baum über alle Knoten genügt: Satz 3.1 bei Letchford und Theis,
+arXiv:math/0607088; das Argument steht im Kopf von `rpt_trennung.py`).
 
 **Zahnzerlegung** (eigene Herleitung, nicht extern geprüft): Liegen zwei Zahnkanten an einem Ort $v$ und keine dritte, sei $H' = H \triangle \{v\}$
 und $F'$ die Menge $F$ ohne beide. Mit $x(\delta(v)) = 2$ gilt, wobei $R$ die übrigen Verbindungen an $v$ sind, die $H$ verlassen:
@@ -654,8 +654,8 @@ $$lo \le a, \quad lo \le b$$
 
 Die Eingänge des Netzes sind $z$, die Ausgänge am Ende sind $1, \dots, n$.
 
-**Satz und Beweis** (eigene Herleitung, nicht extern geprüft): Für jedes Netz liegt die Projektion im Permutaeder, und eine Permutation $w$ liegt
-genau dann darin, wenn das Netz $w$ sortiert. Aus $lo \le a, b$ und $lo + hi = a + b$ folgt $hi \ge \max(a, b)$: $(a, b)$ wird von $(lo, hi)$
+**Satz und Beweis.** Für jedes Netz liegt die Projektion im Permutaeder (Argument wie im Beweis zu Theorem 3 bei Goemans), und eine Permutation
+$w$ liegt genau dann darin, wenn das Netz $w$ sortiert (eigene Herleitung, nicht extern geprüft). Aus $lo \le a, b$ und $lo + hi = a + b$ folgt $hi \ge \max(a, b)$: $(a, b)$ wird von $(lo, hi)$
 majorisiert, also $z$ von $(1, \dots, n)$; nach Rado liegt $z$ im Permutaeder. Sortiert das Netz $w$, ist der Durchlauf eine Belegung. Liegt
 umgekehrt eine Permutation $w$ in der Projektion: Wegen $lo \le \min(a, b)$ und $lo + hi = a + b$ kann $\sum (\text{Drahtwert})^2$ an keinem
 Komparator fallen. Am Anfang ($w$) und am Ende ($1, \dots, n$) ist die Summe gleich, also wächst sie auch an keinem; damit ist jedes Mal
@@ -675,11 +675,11 @@ $$r = c - A^\top \pi - G^\top y$$
 Sonst prüft bis 13 Orte eine Dynamik über Teilmengen, darüber ein eigenes Branch-and-Bound mit derselben Schranke und Zeitgrenze. Gelingt beides
 nicht, zeigt die App „nur laut HiGHS-MILP“ (nach einer Plausibilitätsprüfung mit 2-opt und Or-opt) oder „nicht bestimmt“.
 
-**Literatur** (Sätze nach Skripten, Aufsätzen und Datenseiten, soweit gelesen; viele Originale sind nicht gelesen): Dantzig, Fulkerson und Johnson
-(Subtourzeilen), nach A. Letchford, Math. Oper. Res. 25 (2000), dort auch die Kammform nach Chvátal sowie Grötschel und Padberg; Padberg und Rao
-(1982), hier nach Letchford, Reinelt und Theis, SIAM J. Discrete Math. 22 (2008); Facettenzahlen nach SMAPO (Universität Heidelberg); Rado und das
-Permutaeder, Goemans (Sortiernetze, nur Abstract), Rothvoß (nur Abstract), Fiorini u. a. (nur Abstract); Martin (1991), nach einer Übersicht von
-Conforti, Cornuéjols und Zambelli.
+**Literatur.** Subtourzeilen nach Dantzig, Fulkerson und Johnson sowie Kämme nach Chvátal, Grötschel und Padberg, hier nach A. N. Letchford,
+Math. Oper. Res. 25 (2000); Padberg und Rao (1982), hier nach Letchford, Reinelt und Theis, SIAM J. Discrete Math. 22 (2008), gelesen in der Vorabfassung arXiv:math/0607088 von Letchford und Theis; Grötschel, Lovász und
+Schrijver nach Bulut und Ralphs (arXiv:2104.09002); Facettenzahlen nach SMAPO (Universität Heidelberg); Rado und Martin (1991) nach V. Kaibel
+(arXiv:1104.1023); Goemans, *Smallest Compact Formulation for the Permutahedron*; Rothvoß (arXiv:1311.2369); Fiorini u. a. (arXiv:1111.0837).
+Die Originale von Dantzig u. a., Chvátal, Grötschel und Padberg, Padberg und Rao, Grötschel, Lovász und Schrijver, Rado und Martin sind nicht selbst gelesen.
         """
     )
 

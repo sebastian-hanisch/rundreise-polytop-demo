@@ -13,7 +13,8 @@ verbleibenden Knoten wird ein Gomory-Hu-Baum gebaut (Bauart nach Gusfield, Fassu
 einen Schnitt; sein Wert wird aus den Gleitkomma-Kapazitäten neu berechnet.
 
 Warum die Baumschnitte für den kleinsten ungeraden Schnitt genügen, auch wenn der Baum über alle Knoten und nicht nur über die markierten gebaut
-ist (eigene Herleitung, nicht extern geprüft, in den Tests gegen das Aufzählen aller Schnitte geprüft): Sei S ein ungerader Schnitt mit kleinstem
+ist (Satz 3.1 bei A. N. Letchford und D. O. Theis, arXiv:math/0607088, dort nach Padberg und Rao; in den Tests gegen das Aufzählen aller
+Schnitte geprüft): Sei S ein ungerader Schnitt mit kleinstem
 Wert. Die Seiten der Baumkanten, die S trennt, haben zusammen dieselbe Parität der markierten Knoten wie S; also trennt eine dieser Baumkanten
 ungerade viele markierte Knoten ab. Ihre Endknoten liegen auf verschiedenen Seiten von S, und ihr Schnitt ist ein kleinster Schnitt zwischen
 diesen beiden Knoten, also höchstens so groß wie S. Das Zusammenziehen ändert keinen Schnitt unter der Schwelle. Rundung beim Skalieren: Je Kante

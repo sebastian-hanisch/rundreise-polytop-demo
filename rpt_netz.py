@@ -8,8 +8,9 @@ Formulierung: Die Eingänge des Netzes sind z. Je Komparator mit Eingängen a, b
 lo <= b; die Ausgänge am Ende sind fest 1, …, n und werden eingesetzt. Je Komparator also zwei Ungleichungen, eine Gleichung und nach dem
 Einsetzen zusammen 2·(Zahl der Komparatoren) freie Variablen.
 
-Satz (eigene Herleitung, nicht extern geprüft; die Tests prüfen ihn über alle Netze mit einem gestrichenen Komparator): Für jedes
-Komparatornetz liegt die Projektion auf z im Permutaeder, und eine Permutation w liegt genau dann in der Projektion, wenn das Netz w sortiert.
+Satz (die Tests prüfen ihn über alle Netze mit einem gestrichenen Komparator): Für jedes Komparatornetz liegt die Projektion auf z im
+Permutaeder (Majorisierungsargument wie bei Goemans, Smallest Compact Formulation for the Permutahedron, Beweis zu Theorem 3), und eine
+Permutation w liegt genau dann in der Projektion, wenn das Netz w sortiert (eigene Herleitung, nicht extern geprüft).
 Beweis: Aus lo <= a, lo <= b und lo + hi = a + b folgt hi >= max(a, b); (a, b) wird also von (lo, hi) majorisiert und z von (1, …, n), nach
 Rado liegt z im Permutaeder. Sortiert das Netz w, ist sein Durchlauf selbst eine Belegung. Liegt umgekehrt eine Permutation w in der Projektion,
 kann die Quadratsumme wegen lo <= min(a, b) und lo + hi = a + b an keinem Komparator fallen. Am Anfang und am Ende ist sie gleich, also wächst
